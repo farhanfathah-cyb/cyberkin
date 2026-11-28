@@ -1,38 +1,14 @@
-# CyberKin — Safer Together
+# CyberKin Live Lab
+Adult-only browser-based awareness simulator. iOS 27-inspired and Pixel-style Android interfaces are approximations, not OS emulators or exact replicas. Eight fictional missions (seven scam scenarios and one expected notification). No network requests, credentials, real calls, or external libraries. Scores reset on reload. English-only first edition. Version 1.2 adds two simulated voice calls with local synthetic English audio, looping ringtone, replay, mute, transcripts and end-call controls. No microphone or telephony. Browser autoplay policies may block the ringtone; use Replay ringtone. Audio is deliberately synthetic and not a real person or institution.
 
-An independent, free cybersecurity awareness website for children, teens, adults and seniors. Version 1.0 is a static, dependency-free baseline for incremental development. All simulation messages are fictional and no real credentials or messages are requested.
+## Run
+Open index.html locally or serve this folder with `python3 -m http.server 8000` and visit http://localhost:8000.
 
-## Run locally
+## Deploy
+Upload all files to a separate GitHub repository or replace the existing CyberKin repository after backing it up. Cloudflare Pages: framework None, no build command, output directory `.`. The `_headers` file adds security headers on Pages. Link your portfolio to the deployed site.
 
-Open Terminal in this directory and run `python3 -m http.server 8000`, then open http://localhost:8000. No npm installation or API key required.
+## Extend
+Edit the missions array in app.js. Each mission has one or more steps; a choice with null advances to the next step, true ends with safe feedback, false ends with risky feedback. All links in content must remain fictional and inert. Avoid real personal data, payment forms, and brand impersonation assets.
 
-## Publish to GitHub and Cloudflare Pages
-
-1. Create a new empty GitHub repository named `cyberkin` (separate from your portfolio).
-2. Upload the contents of this directory, including `_headers`, into the repository root and commit.
-3. In Cloudflare Pages, connect the GitHub repository. Select no framework, leave build command empty, and set the output directory to `.` (repository root).
-4. Deploy and test the generated `pages.dev` URL. Optionally add `cyberkin.farhanfathah.com` as a custom domain in the Pages project. Add a link to that URL in your portfolio after deployment.
-
-## Files
-- `index.html`: page structure and accessibility landmarks
-- `style.css`: responsive interface
-- `data.js`: translations, age groups, scenarios and emergency guidance
-- `app.js`: interaction, progress and language selection
-- `_headers`: Cloudflare Pages security headers
-
-## Privacy and security
-No accounts, analytics, external scripts, API calls, personal information fields or live scam links. Browser localStorage retains only completed scenario IDs and language preference; reset clears progress. DOM textContent is used for scenario rendering. The Pages headers restrict scripts to this origin and disable camera, microphone and location. Hosting providers may still process ordinary request logs. A quiz score measures practice completion only.
-
-## Manual acceptance checks
-- Select each age group and confirm the relevant activities appear.
-- Choose a wrong answer and a correct answer; only correct answers increase completion, and repeated correct answers do not add extra credit.
-- Reload and verify progress persists; reset and verify it clears.
-- Switch English/Hindi/Malayalam and check text layout and translations.
-- Complete the four family mission activities.
-- Test keyboard navigation, screen reader feedback, and mobile widths.
-- Review emergency links and guidance before public launch. Check response headers on the deployed site.
-
-## Limitations and roadmap
-Nine scenario-based activities, not full chat or voice simulations. Family mission uses the same local completion records as individual learning. No AI, voice, account synchronization, certificates or real scam detection yet. Hindi and Malayalam are draft translations needing human review. Emergency guidance is general and should be checked against current official resources before public release. Browser/device acceptance testing and accessibility audit remain to be done. The project is not affiliated with any bank, government agency or messaging service.
-
-Next: expand WhatsApp into a branching conversation, then build simulated calls, add varied question difficulty, and improve accessibility. Consider AI only with a dedicated privacy and abuse-prevention design.
+## Checks
+Test each mission, both phone skins, safe/risky branches, home/restart, and small screen layouts before public launch. This is educational guidance, not a fraud detection service.
